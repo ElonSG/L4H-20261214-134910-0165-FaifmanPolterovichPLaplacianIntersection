@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 保留，n = 0 排除。p = 1 和 p = 2 排除，p → ∞ 在论文中是内半径极限。",
+      "clause": "dimension-and-exponent",
+      "conclusion": "允许的参数集合为所有正整数 n 与 (1,2) ∪ (2,∞) 中的实数 p。",
+      "definitions": "Target 第 6 至 7 行的 EuclideanSpace ℝ (Fin n) 是 n 维实欧氏空间，Fin n 的坐标数为 n，范数取欧氏范数。",
+      "dependencies": "只用自然数与实数的序，以及 Fin n 指标的欧氏空间。",
+      "hypotheses": "0 < n、1 < p 和 p ≠ 2 是原问的边界条件。p : ℝ 已将指数限为有限实数。",
+      "nonvacuity": "n = 1、p = 3/2 与 n = 2、p = 4 都是合法参数，分别见书面论证中的肯定范围和矩形反例范围。",
+      "quantifiers": "先全称量化维数 n 和实指数 p，再全称量化同一 Space n 中的 K、L。正自然数与题面的正整数维数一一对应。两个方向均保留对每个允许指数的断言。",
+      "scope_and_credit": "README 第 5 行首段与 Target 第 36 至 38 行逐字命中。论文第 35 页 §4.2 承接同维欧氏凸体，第 36 页第一问写明指数范围。https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=36",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许两体相同、一个包含另一个、以及不同形状或尺度的两体。",
+      "clause": "convex-bodies-and-center",
+      "conclusion": "对原点对称凸体对的断言与对任意共同中心的凸体对的断言等价。",
+      "definitions": "Convex ℝ、IsCompact 与 (interior K).Nonempty 给出实凸性、紧性和非空内部。若 x ∈ K 蕴含 −x ∈ K，则对 −x 再取负给出反向包含，等价于 K = −K。L 同理。",
+      "dependencies": "使用反射的对合性、平移对凸性与拓扑条件的保持，以及 Lebesgue 测度的平移不变性。",
+      "hypotheses": "共中心为 c 时，两体同时平移 −c，交集也随之平移。反过来，共同原点是原问允许的共中心情形。平移在光滑紧支撑函数之间给出双射，并由换元保持质量与能量。",
+      "nonvacuity": "任意正半径的闭欧氏球和正边长的原点中心闭长方体均可作为取值。",
+      "quantifiers": "目标遍历同一空间内的任意两集合。分别检查两个凸体条件，并对各体所有成员检查原点反射封闭。",
+      "scope_and_credit": "README 第 25 行前两句与 Target 第 11 至 14 行逐字命中。论文第 2 页定义凸体，第 35 页的交集内半径公式和第 37 页对偏移量正负的反射均使用共同中心。https://arxiv.org/pdf/2607.21539v2#page=2 https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=37",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同或嵌套的两体仍有非空内部。共同中心及非空内部排除空交和仅边界相交。",
+      "clause": "intersection-domain",
+      "conclusion": "交集含有开球。它因有限交而凸且反射封闭，又是紧集与闭集的交，因此也是凸体，左端的开域谱与正文一致。",
+      "definitions": "有限交满足 int(K ∩ L) = int(K) ∩ int(L)。一侧由内部的单调性得到，另一侧的共同内部是包含在两体交中的开集。",
+      "dependencies": "使用凸性、欧氏空间中的紧集闭性与有限交的内部公式。Target 第 18、22、31 行对每个谱参数使用 interior。",
+      "hypotheses": "若 B(a,r) ⊆ K，则由反射 B(−a,r) ⊆ K。对任意 ‖w‖ < r，a+w 与 −a+w 的中点为 w，由凸性得到 B(0,r) ⊆ K。L 同理，取两半径的较小值。",
+      "nonvacuity": "两条分别沿坐标轴伸长的原点中心闭矩形交于闭正方形，谱定义使用其开正方形内部。",
+      "quantifiers": "对每一对符合假设的 K、L，左端采用集合交 K ∩ L 的内部，谱定义以该内部选取试验函数和积分域。",
+      "scope_and_credit": "README 第 25 行关于交集的完整句和 Target 第 38 至 42 行逐字命中。论文第 35 页内半径公式体现同一交集几何，第 36 页第一问以该交集为左端谱域。https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=36",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u 或其梯度为零的点贡献零。对一般 Sobolev 函数，分子和分母由几乎处处定义的代表计算。",
+      "clause": "rayleigh-integrals",
+      "conclusion": "energy p A u / mass p A u 就是正文同一顺序的 Rayleigh 商，正质量保证分母严格为正。",
+      "definitions": "mass 积分 |u| 的实数 p 次幂。标量 Fréchet 导数是与欧氏梯度取内积的线性泛函，其算子范数等于梯度的欧氏长度。光滑函数的经典梯度也代表弱梯度。volume 是此欧氏空间的 Lebesgue 体积。",
+      "dependencies": "需用标准欧氏体积、Riesz 内积表示和光滑函数的经典梯度与弱梯度一致。",
+      "hypotheses": "合法 u 光滑且支撑在 U 的紧子集中，其梯度也在该紧支撑外消失。p > 1 时非负底数的实幂连续，两个被积函数均可积。",
+      "nonvacuity": "在 U 的任意内含开球内取非零光滑凸起函数，便有正质量和有限能量。",
+      "quantifiers": "对同一个实指数 p、体 A 和实值试验函数 u，在 U = int(A) 上分别计算分子与分母。",
+      "scope_and_credit": "README 第 16 行与 Target 第 16 至 22 行逐字命中。README 第 25 行说明实值函数、Lebesgue 测度和欧氏梯度。变分表达对应论文第 12 页 §2.6。https://arxiv.org/pdf/2607.21539v2#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零函数由正质量条件排除。U 非空且开，商集合非空。所有商非负，任一合法试验给出有限上界，实数下确界有定义。",
+      "clause": "sobolev-infimum",
+      "conclusion": "光滑函数类包含于 W₀^{1,p}(U)，故 Sobolev 下确界不大于光滑下确界。反向取任意非零 Sobolev 函数，由密度选逼近序列。函数及梯度的 Lᵖ 范数均收敛，分母最终为正，商收敛到原商。两个下确界相等。",
+      "definitions": "ContDiff ℝ ∞ 要求所有有限阶可微。closure (Function.support u) 是通常的闭支撑，其紧性及包含于 U 刻画紧支撑条件。W₀^{1,p}(U) 是这些光滑试验函数的 Sobolev 闭包。",
+      "dependencies": "使用 W₀^{1,p} 的密度、Lᵖ 范数连续性和商的连续性。本地 Mathlib 的 ContDiff 定义区分光滑阶 ∞ 与解析阶 ω。",
+      "hypotheses": "质量是 Lᵖ 范数的 p 次幂，正质量等价于 Lᵖ 元素非零。对光滑非零函数，连续性和开集的正体积使质量为正。零延拓在 U 外边界的邻域恒为零，故仍全局光滑。",
+      "nonvacuity": "U 含开球即可构造非零光滑试验函数。此前实施稿的可微阶参数是外层顶元。冻结第 30 行明确使用光滑阶 ∞，允许这类试验函数。",
+      "quantifiers": "sInf 所取的集合由所有合法试验函数的商值组成。每个 U 上的实值 C∞ 紧支撑函数可零延拓到全空间，每个目标中的全空间试验函数可限制到 U。",
+      "scope_and_credit": "README 第 11 至 17 行与 Target 第 24 至 32 行逐字命中。README 第 25 行给出闭包定义，论文第 12 页 §2.6 给出 Sobolev 变分式。https://arxiv.org/pdf/2607.21539v2#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同心一维凸体为嵌套闭区间，交集为较小区间，右边另外相加一个非负谱值。p = 2 有单独的经典来源，原问排除该指数。",
+      "clause": "intersection-bound",
+      "conclusion": "冻结式按原问方向比较 λ₁,ₚ(K ∩ L) 与 λ₁,ₚ(K) + λ₁,ₚ(L)，并允许等号。论文第 36 页第二问另外在左端加 λ₁,ₚ(K + L)。同页定理 4.3 式 (36) 比较三个分别取 1/p 次幂的谱值。 因 p > 1，若两个单体谱值 a、b 均为正，则 (a^(1/p) + b^(1/p))^p > a + b。式 (36) 只给出较大的上界。",
+      "definitions": "左端为交集的第一 Dirichlet 谱值，右端为两个单体第一谱值的实数和。三项均由同一个未取幂的 Rayleigh 下确界定义。",
+      "dependencies": "陈述依赖前述几何与变分定义。书面反例另外用紧嵌入、Fubini、Lindqvist 的一维单纯性和控制收敛。来源对应审核与解答的 Lean 验收各有独立凭据。",
+      "hypotheses": "结论使用正维数、指数范围和共同原点对称凸体条件。未额外要求边界光滑、相等体积或两个凸体嵌套。",
+      "nonvacuity": "书面稿给出 n = 2、p = 4 的违例机制。设 μ 为短区间的一维谱值，对开正方形双向切片得 ν ≥ 2μ。若等号成立，极小函数由切片等号和一维单纯性分解为两个一维极小函数的乘积，两偏导在正测度集同时非零，迫使欧氏能量严格大于两偏导 p 次幂的和，故 ν > 2μ。两条长矩形各由短边切片和长边尺度截断得到谱值趋向 μ，交集谱恒为 ν，充分长时严格违例。",
+      "quantifiers": "对每个合法 n、p、K、L 都要求同一个小于等于关系，三次取谱共用同一个 n 与 p。否定该全称命题只需一组满足前提的严格反例。",
+      "scope_and_credit": "README 第 7 至 9 行与 Target 第 36 至 42 行逐字命中。这是 Faifman 和 Polterovich 在第 36 页提出的第一问。矩形反证见本地实施件 WrittenProof.md 第 5 至 40 行。https://arxiv.org/pdf/2607.21539v2#page=36",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原问的 p = 2 排除项对应已有经典界。论文第 36 页另列加强问，并在定理 4.3 给出 p → 1 的 Cheeger 常数界。",
+      "clause": "source-attribution",
+      "conclusion": "登记与引文 origin.proposers 归功论文两位作者。首条引文的 open-as-of 日期记录该版将其提出为问题的时间。普通 Laplacian 交集界、普通情形的加强式、倒数次幂界及书面推导各有明确出处或材料。",
+      "definitions": "冻结注释的版本、节号、问号、次序和页码与 README 第 21 行一致。论文首页印刷署名为 Dmitry Faifman、Iosif Polterovich，首页标注 v2 及 2026 年 8 月 5 日。",
+      "dependencies": "背景分别为 Schmuckenschläger 的式 (4) 与文献 [47]、Faifman 和 Polterovich 的定理 1.3 与定理 4.3，以及 Milman、Nakamura、Tsuji 的式 (6) 与文献 [39]。本地肯定范围沿用 §4.3.3 的平移试验及文献 [20] 的凹性，并使用 Lindqvist 的单纯性。",
+      "hypotheses": "第 35 至 37 页的内半径关系和反射论证固定了共同中心的上下文。第 12 页的 Rayleigh 商固定谱值的归一方式。",
+      "nonvacuity": "第 36 页问题确实询问未取幂的谱值之和，同时保有可以用于否证的二维矩形实例范围。",
+      "quantifiers": "题源定位所指的第一问涵盖同维凸体与全部 1 < p < ∞、p ≠ 2。",
+      "scope_and_credit": "README 第 21 行和 Target 第 34 至 35 行逐字命中。七条登记引文及其角色与实施请求一致。论文提出者、背景定理作者和本地书面论证的归属见来源完整性论证。https://arxiv.org/pdf/2607.21539v2#page=1 https://arxiv.org/pdf/2607.21539v2#page=36",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8537b179d2d45ead4bd663bafa4ba46a7538a685c479a441903a56b0c7c8ab14",
+  "repository": "lean4human/L4H-20261214-134910-0165-FaifmanPolterovichPLaplacianIntersection",
+  "reviewer_operation": "site-review-CySp4DYBrvXFCeP1TXod6YqtBEihZCCgKtjANOJxWz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "登记题号为 L4H-20261214-134910-0165-FaifmanPolterovichPLaplacianIntersection，待审核修订 1，来源提交 0b4345062b706cefd3b545fe3616d037156dafb1。冻结 README 第 1、5 至 17、21、25 行的题名、陈述、来源及假设与生产请求和登记正文逐字一致。中英译文、七条参考文献及 targetRegistration 在生产请求和登记中逐项一致。冻结 Target 的完整 UTF-8 字节含末尾换行，和生产 Target、生产请求解码出的 leanStatement 以及登记的 leanStatement 均一致。其 SHA-256 为 861aa6db0f1b61b6371d272e6e06949555626704e339dd835b167ef307cea94e，符合冻结坐标与上轮回执。生产请求的 SHA-256 为 53bab9ff4f41e012e7279413c9db115fd14c6b7b559ab4310f0e044f4c20a80e，固定论文 PDF 的 SHA-256 为 ce81d370d53748bf2eecd03dc5f4f7ce07e6344f7d918712ab9e839834a8b7b2，均与上轮来源记录相符。\n\n固定 PDF 第 36 页 Question 4.2 第一问按数学记号转写为 “Does the inequality λ₁,ₚ(K ∩ L) ≤ λ₁,ₚ(K) + λ₁,ₚ(L) hold for centrally symmetric convex bodies and 1 < p < ∞, p ≠ 2?” 第 2 页 §1.1 定义凸体及在内部取谱的记法。第 12 页 §2.6 给出变分式。第 35 页 r(K ∩ L) = min(r(K), r(L)) 及第 37 页偏移反射的论证说明两体共用对称中心。第 36 页紧接的第二问在左边加入 Minkowski 和的谱项。式 (36) 是定理 4.3 的倒数次幂界，其证明和 Cheeger 极限在第 37 至 38 页。所有允许的维数、两个指数区间和共中心凸体对都进入冻结目标。旧实施稿的 ContDiff 外层顶元对应解析阶 ω，冻结 Target 第 30 行采用光滑阶 ∞，与正文密度论证所需的试验类一致。https://arxiv.org/pdf/2607.21539v2#page=2 https://arxiv.org/pdf/2607.21539v2#page=12 https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=36 https://arxiv.org/pdf/2607.21539v2#page=37 https://arxiv.org/pdf/2607.21539v2#page=38\n\n论文首页署名和版本日期与 README 一致。首条引文以 open-as-of 和 origin.proposers 记录 2026 年 8 月 5 日及两位提出者，日期只描述 v2 的提问状态。第二条引文定位定理 4.3、式 (36) 及 §4.3.3 的平移交集法。第三条把 p = 2 的交集界归于 Schmuckenschläger，对应第 3 页式 (4) 和第 42 页 [47]。第四条是 Faifman 和 Polterovich 的普通情形加强式，对应第 5 页定理 1.3、式 (7) 和第 35 页式 (33)。第五条是 Milman、Nakamura、Tsuji 的 Gaussian 输入，对应第 5 页式 (6)、第 36 页 §4.3.1 及第 41 页 [39]。第六条是第 37 页援引、第 40 页 [20] 所列 Colesanti、Cuoghi、Salani 的 λ₁,ₚ 的 −1/p 次幂凹性。第七条是本地 WrittenProof.md 第 66 行所引 Lindqvist 的第一特征值单纯性，卷页 109 (1990), 157–164。中英归功保留了这些作者的实际贡献。https://arxiv.org/pdf/2607.21539v2#page=1 https://arxiv.org/pdf/2607.21539v2#page=3 https://arxiv.org/pdf/2607.21539v2#page=5 https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=36 https://arxiv.org/pdf/2607.21539v2#page=37 https://arxiv.org/pdf/2607.21539v2#page=40 https://arxiv.org/pdf/2607.21539v2#page=41 https://arxiv.org/pdf/2607.21539v2#page=42 https://doi.org/10.1090/S0002-9939-1990-1007504-2\n\n本地实施件 WrittenProof.md 第 5 至 40 行用短边切片、单纯性、严格欧氏能量界及长矩形极限，给出 n ≥ 2、p > 2 的反例。第 42 至 66 行证明 1 < p < 2 时的肯定范围。对平移开交集，其与反射交集的平均包含于居中交集，域单调性与 Brunn–Minkowski 凹性控制居中谱值。对平移乘积试验函数沿平移量积分后，反射平均两梯度项的符号，再用 t 的 p/2 次幂的凹性与次可加性得出能量和界。一维以同心区间嵌套处理。登记 priorCredit 将此结果记为本地书面推导。七条文献的实际角色是原问、背景及论证输入，正式 Lean 反证或文献首解的凭据在给定材料中尚待确认。\n\n提交形状与 Daugherty 猜想 6.2 已接纳的 request.json 一致。该样例响应为 HTTP 200，后续坐标状态为 submitted，披露回执载明 accepted。按管理端 complete_review_packets 核对，proposal 采用 review_scope、reading、clauses。两个语言的 reading 只含三项纯文字。条文仅含 id、excerpt、lean_fragment，逐条在冻结文件中连续逐字命中。audit 采用 supported、完整性论证和匹配同一 id 的逐条论证，省略的 omitted_source_clauses 由管理端补为空数组。此处依冻结材料静态给出来源对应审计。",
+  "source_digest": "e45bc953140ccd59681d38f3b9f0525548ba557e0c3696c20dca86428487cf48",
+  "target_id": "proposition"
+}
