@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "861aa6db0f1b61b6371d272e6e06949555626704e339dd835b167ef307cea94e",
-      "source": {
-        "revision": "0b4345062b706cefd3b545fe3616d037156dafb1",
-        "path": "README.md",
-        "sha256": "e45bc953140ccd59681d38f3b9f0525548ba557e0c3696c20dca86428487cf48",
-        "authors": [
-          "Dmitry Faifman",
-          "Iosif Polterovich"
-        ],
-        "locator": "Section 4.2, The p-Laplacian, Question 4.2, first question, printed and PDF page 36.",
-        "prior_credit": "Faifman and Polterovich posed the first inequality in Question 4.2. The classical Dirichlet Laplacian bound is due to Schmuckenschläger. Faifman and Polterovich proved the stronger classical bound using the Gaussian inequality of Milman, Nakamura and Tsuji. Their Theorem 4.3 gives the bound with powers of the eigenvalues and supplies the translated-intersection method. The local written analysis uses Lindqvist’s simplicity theorem and the Brunn–Minkowski theorem of Colesanti, Cuoghi and Salani. That analysis finds a split at exponent two in dimensions at least two, with validity below two and counterexamples above two. In dimension one the inequality follows from nesting of the intervals.\nFaifman 与 Polterovich 提出问题 4.2 第一问。普通 Dirichlet Laplacian 的交集界归于 Schmuckenschläger。Faifman 与 Polterovich 使用 Milman、Nakamura 和 Tsuji 的 Gaussian 不等式证明了普通情形的加强界。其定理 4.3 给出带幂次的界及平移交集方法。实施稿的书面论证使用 Lindqvist 的单纯性定理及 Colesanti、Cuoghi 和 Salani 的 Brunn–Minkowski 定理。在至少二维时，指数低于二的范围成立，指数大于二的范围存在反例。一维情形由区间的嵌套关系得出。"
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 1$, every real $p$ with $1<p<\\infty$ and $p\\ne 2$, and every pair of convex bodies $K,L\\subseteq\\mathbb{R}^n$ that are centrally symmetric about a common point, does the following inequality hold?\n\n$$\n\\lambda_{1,p}(K\\cap L)\\le \\lambda_{1,p}(K)+\\lambda_{1,p}(L).\n$$\n\nFor a convex body $A$, let $U=\\operatorname{int}(A)$. The first Dirichlet eigenvalue $\\lambda_{1,p}(A)$ of the Euclidean $p$-Laplacian is given by the Rayleigh quotient\n\n$$\n\\lambda_{1,p}(A)\n=\\inf_{0\\ne u\\in W^{1,p}_0(U)}\n\\frac{\\displaystyle\\int_U |\\nabla u|_2^p\\,dx}{\\displaystyle\\int_U |u|^p\\,dx}.\n$$",
@@ -36,7 +23,44 @@
           "title": "Faifman–Polterovich 问题 4.2 第一问：交集的第一 Dirichlet p-Laplacian 特征值",
           "value": "目标形式化原问范围内所有维数和指数的第一 Dirichlet 特征值求和界，可据此核验全称断言的证明或反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "保留 n = 1 和等号。p = 1、2 不在原问范围，p 趋于无穷是论文给出的极限。共同中心保证交集内部非空。嵌套或重合的凸体可代入。",
+        "correspondence": {
+          "conclusion": "交集的首个 Dirichlet 谱值小于等于两个单体首个 Dirichlet 谱值之和。三项采用相同的实指数，并直接比较谱值。https://arxiv.org/pdf/2607.21539v2#page=36",
+          "correspondence": "在双向语义对应中，共同平移保持变分谱值，原点反射封闭等价于中心对称，欧氏标量导数的算子范数等于梯度长度，光滑零延拓与 Sobolev 密度给出相同 Rayleigh 下确界。七组逐字证据覆盖量词、凸体与中心、交集、积分、下确界、结论和归功。",
+          "definitions": "凸体取欧氏空间中的紧凸集且内部非空。体的谱取其内部的 Euclidean p-Laplacian Dirichlet 谱。第 12 页 §2.6 的 Sobolev Rayleigh 下确界由冻结 Target 第 16 至 32 行的光滑紧支撑实函数下确界实现。https://arxiv.org/pdf/2607.21539v2#page=2 https://arxiv.org/pdf/2607.21539v2#page=12",
+          "hypotheses": "任意正整数维数、任意有限实指数 1 < p 且 p ≠ 2、任意一对同一欧氏空间内具有共同对称中心的凸体。共中心同时平移为原点。源文第 35 页的内半径公式和第 37 页的反射步骤支持此读法。https://arxiv.org/pdf/2607.21539v2#page=35 https://arxiv.org/pdf/2607.21539v2#page=37",
+          "reviewer": "site-review-CySp4DYBrvXFCeP1TXod6YqtBEihZCCgKtjANOJxWz8",
+          "scope": "对登记修订 1 的冻结 README、Target、生产请求和登记快照作静态核对，并直接读取固定论文 PDF。审核对象是第一问的陈述对应及引用归功。书面论证的状态为本地推导，解答的正式核验状态待证。",
+          "source_statement": "Dmitry Faifman 和 Iosif Polterovich 的 The Faber–Krahn position of convex bodies and Gaussian measure inequalities，arXiv:2607.21539v2，2026 年 8 月 5 日，§4.2 Question 4.2 第一问，印刷页与 PDF 页均为第 36 页。冻结 README 第 5 至 9 行重述问题，第 21 行列出定位。https://arxiv.org/pdf/2607.21539v2#page=36"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib。语义对应使用欧氏体积、平移换元、凸性、Sobolev 密度及 Lᵖ 范数连续性。书面分析额外使用 Lindqvist 的单纯性、Colesanti、Cuoghi 和 Salani 的 Brunn–Minkowski 凹性及原文定理 4.3 证明的平移交集方法。",
+        "domains": "正维欧氏空间、有限实指数 p ∈ (1,2) ∪ (2,∞)、紧凸非空内部且共中心对称的两体，以及三个非空有界开域上的实值变分试验函数。",
+        "evidence": {
+          "audit_sha256": "376f20335d1fb16388b2f78a7a40a69911be60e4ec6ae62d902f5216386aee48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8537b179d2d45ead4bd663bafa4ba46a7538a685c479a441903a56b0c7c8ab14"
+        },
+        "nonvacuity": "任意正维数的中心闭球满足体的假设，其内部有正质量的紧支撑光滑函数。共中心一维区间给出肯定实例。二维长矩形给出 p > 2 的书面违例。",
+        "preparer": "site-publication-0b4345062b706cefd3b545fe3616d037156dafb1",
+        "reviewer": "site-review-CySp4DYBrvXFCeP1TXod6YqtBEihZCCgKtjANOJxWz8",
+        "source_sha256": "e45bc953140ccd59681d38f3b9f0525548ba557e0c3696c20dca86428487cf48",
+        "target_digest": "861aa6db0f1b61b6371d272e6e06949555626704e339dd835b167ef307cea94e"
+      },
+      "source": {
+        "authors": [
+          "Dmitry Faifman",
+          "Iosif Polterovich"
+        ],
+        "locator": "Section 4.2, The p-Laplacian, Question 4.2, first question, printed and PDF page 36.",
+        "path": "README.md",
+        "prior_credit": "Faifman and Polterovich posed the first inequality in Question 4.2. The classical Dirichlet Laplacian bound is due to Schmuckenschläger. Faifman and Polterovich proved the stronger classical bound using the Gaussian inequality of Milman, Nakamura and Tsuji. Their Theorem 4.3 gives the bound with powers of the eigenvalues and supplies the translated-intersection method. The local written analysis uses Lindqvist’s simplicity theorem and the Brunn–Minkowski theorem of Colesanti, Cuoghi and Salani. That analysis finds a split at exponent two in dimensions at least two, with validity below two and counterexamples above two. In dimension one the inequality follows from nesting of the intervals.\nFaifman 与 Polterovich 提出问题 4.2 第一问。普通 Dirichlet Laplacian 的交集界归于 Schmuckenschläger。Faifman 与 Polterovich 使用 Milman、Nakamura 和 Tsuji 的 Gaussian 不等式证明了普通情形的加强界。其定理 4.3 给出带幂次的界及平移交集方法。实施稿的书面论证使用 Lindqvist 的单纯性定理及 Colesanti、Cuoghi 和 Salani 的 Brunn–Minkowski 定理。在至少二维时，指数低于二的范围成立，指数大于二的范围存在反例。一维情形由区间的嵌套关系得出。",
+        "revision": "0b4345062b706cefd3b545fe3616d037156dafb1",
+        "sha256": "e45bc953140ccd59681d38f3b9f0525548ba557e0c3696c20dca86428487cf48"
+      },
+      "state": "ready",
+      "target_digest": "861aa6db0f1b61b6371d272e6e06949555626704e339dd835b167ef307cea94e"
     }
   }
 }
